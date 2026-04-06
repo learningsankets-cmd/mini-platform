@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment # service or deployment
+metadata:
+  name: mini-platform-deployment #name for deployment
+  labels:
+    app: mini-platform #could be anything that we want
+spec: # specification fro deployment
+  replicas: 1
+  selector: #actually connects the deployment to pods
+    matchLabels:
+      app: mini-platform
+  template:
+    metadata:
+      labels:
+        app: mini-platform
+    spec:
+      containers:
+        - name: mini-platform
+          image: sanketshevare/mini-platform:1.0
+          ports:
+            - containerPort: 5000 #pod port

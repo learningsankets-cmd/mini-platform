@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kubernetes-dashboard  # Must match the 'name' in your Ingress backend
+spec:
+  type: ExternalName
+  externalName: kubernetes-dashboard.kubernetes-dashboard.svc.cluster.local
+  ports:
+    - port: 443  # Must match the dashboard's service port
